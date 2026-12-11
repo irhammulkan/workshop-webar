@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Markerless - Workshop WebAR</title>
+
+  <!-- Library: JANGAN DIUBAH -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #f5f3f0; }
+    header { background: #BE1E2D; color: #fff; padding: 14px 16px; }
+    header a { color: #fff; text-decoration: none; font-weight: 600; }
+    h1 { font-size: 20px; margin: 6px 0 0; }
+    model-viewer { width: 100%; height: 70vh; background: #ffffff; }
+    p.info { padding: 0 16px; color: #555; font-size: 14px; }
+
+    /* Tombol AR buatan sendiri (Langkah 3) */
+    .tombol-ar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+                 background: #BE1E2D; color: #fff; border: none; border-radius: 24px;
+                 padding: 12px 22px; font-size: 16px; font-weight: 700; }
+
+    /* Gaya label hotspot (Langkah 4) */
+    .hotspot { background: #fff; border: 2px solid #BE1E2D; border-radius: 12px;
+               padding: 4px 10px; font-size: 13px; font-weight: 600; color: #222; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">&larr; Menu</a>
+    <h1>AR Markerless</h1>
+  </header>
+
+  <!--
+    =====================================================
+    LANGKAH 1: TAMPILKAN MODEL 3D
+    "src"     = file model untuk Android & browser (.glb)
+    "ios-src" = file model untuk iPhone (.usdz)
+    "alt"     = deskripsi model
+    =====================================================
+    LANGKAH 2: AKTIFKAN AR
+    Atribut "ar" di bawah sudah aktif. Buka di HP Android,
+    lalu tekan ikon AR di pojok kanan bawah.
+    =====================================================
+  -->
+  <model-viewer
+    src="assets/model.glb"
+    ios-src="assets/model.usdz"
+    alt="Model 3D Workshop WebAR"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-scale="auto">
+
+    <!--
+      =====================================================
+      LANGKAH 3: TOMBOL AR SENDIRI
+      Ganti tulisan tombol sesukamu.
+      =====================================================
+    -->
+    <button slot="ar-button" class="tombol-ar">Lihat di Ruanganmu</button>
+
+    <!--
+      =====================================================
+      LANGKAH 4: HOTSPOT (LABEL DI MODEL)
+      Hapus baris tanda komentar di atas dan di bawah
+      baris tombol hotspot. Ganti teksnya.
+      "data-position" = posisi label (x y z dalam meter).
+      =====================================================
+    -->
+    <!--
+    <button class="hotspot" slot="hotspot-kepala" data-position="0 1.75 0.2" data-normal="0 0 1">Ini kepala</button>
+    -->
+
+  </model-viewer>
+
+  <p class="info">Putar model dengan satu jari, zoom dengan dua jari. Di HP, tekan tombol merah untuk masuk mode AR.</p>
+</body>
+</html>
